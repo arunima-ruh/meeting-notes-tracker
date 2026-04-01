@@ -1,0 +1,83 @@
+version: "1.0"
+agent_id: "meeting-notes-tracker"
+agent_name: "Meeting Notes Tracker"
+
+categories:
+  - category: "connector"
+    label: "Connectors"
+    groups:
+      - name: "Google Meet"
+        icon: "📹"
+        vars:
+          - key: GOOGLE_MEET_API_KEY
+            label: "API Key"
+            required: true
+            secret: true
+          - key: GOOGLE_OAUTH_CLIENT_ID
+            label: "OAuth Client ID"
+            required: true
+            secret: false
+          - key: GOOGLE_OAUTH_CLIENT_SECRET
+            label: "OAuth Client Secret"
+            required: true
+            secret: true
+      - name: "AssemblyAI"
+        icon: "🎤"
+        vars:
+          - key: ASSEMBLYAI_API_KEY
+            label: "API Key"
+            required: true
+            secret: true
+      - name: "OpenAI"
+        icon: "🤖"
+        vars:
+          - key: OPENAI_API_KEY
+            label: "API Key"
+            required: true
+            secret: true
+      - name: "Linear"
+        icon: "✅"
+        vars:
+          - key: LINEAR_API_KEY
+            label: "API Key"
+            required: true
+            secret: true
+          - key: LINEAR_TEAM_ID
+            label: "Team ID"
+            required: true
+            secret: false
+  - category: "channel"
+    label: "Channels"
+    groups:
+      - name: "Slack"
+        icon: "💬"
+        vars:
+          - key: SLACK_BOT_TOKEN
+            label: "Bot Token"
+            required: true
+            secret: true
+          - key: SLACK_CHANNEL_ID
+            label: "Channel ID"
+            required: true
+            secret: false
+  - category: "infrastructure"
+    label: "Infrastructure"
+    groups:
+      - name: "Database"
+        icon: "🗄️"
+        vars:
+          - key: PG_CONNECTION_STRING
+            label: "Connection String"
+            required: true
+            secret: true
+          - key: ORG_ID
+            label: "Organisation ID"
+            required: false
+            secret: false
+            default: "default"
+          - key: AGENT_ID
+            label: "Agent ID"
+            required: false
+            secret: false
+            default: "meeting-notes-tracker"
+            auto_fill: true

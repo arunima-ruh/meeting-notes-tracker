@@ -1,0 +1,47 @@
+{
+  "name": "meeting-notes-tracker",
+  "version": "1.0.0",
+  "description": "AI-powered meeting notes and action item tracking with real-time transcription",
+  "agent_metadata": {
+    "agent_name": "Meeting Notes Tracker",
+    "agent_id": "meeting-notes-tracker",
+    "avatar": "📝",
+    "tone": "Professional and concise",
+    "domain": "Meeting Productivity & Task Management",
+    "primary_users": "Managers, Team Members, Project Managers, Executives",
+    "automation_type": "hybrid",
+    "schedule_description": "Real-time during meetings + daily reminders at 9:00 AM UTC",
+    "cron_expression": "0 9 * * *"
+  },
+  "skills": [
+    "data-writer",
+    "meeting-bot-connector",
+    "audio-transcriber",
+    "ai-summarizer",
+    "action-item-extractor",
+    "participation-analyzer",
+    "linear-sync",
+    "slack-notifier",
+    "metrics-aggregator",
+    "reminder-scheduler",
+    "result-query"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml",
+    "reminders": "workflows/reminders.yaml"
+  },
+  "cron": {
+    "daily-reminders": "cron/daily-reminders.json"
+  },
+  "env": {
+    "required": [
+      "GOOGLE_MEET_API_KEY",
+      "ASSEMBLYAI_API_KEY",
+      "OPENAI_API_KEY",
+      "LINEAR_API_KEY",
+      "SLACK_BOT_TOKEN",
+      "PG_CONNECTION_STRING"
+    ],
+    "optional": ["ORG_ID", "AGENT_ID"]
+  }
+}

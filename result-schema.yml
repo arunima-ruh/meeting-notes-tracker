@@ -1,0 +1,198 @@
+version: "1.0"
+agent_id: "meeting-notes-tracker"
+agent_name: "Meeting Notes Tracker"
+
+tables:
+  result_meetings:
+    description: "Stores meeting metadata, AI-generated summary, and effectiveness score"
+    write_mode: "upsert"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+      meeting_id:
+        type: "string"
+        max_length: 255
+        required: true
+      meeting_title:
+        type: "string"
+        max_length: 500
+        required: true
+      start_time:
+        type: "datetime"
+        required: true
+      end_time:
+        type: "datetime"
+      duration_minutes:
+        type: "integer"
+      summary_text:
+        type: "text"
+        required: true
+      key_decisions:
+        type: "jsonb"
+        required: true
+      discussion_topics:
+        type: "jsonb"
+        required: true
+      effectiveness_score:
+        type: "float"
+      total_action_items:
+        type: "integer"
+        required: true
+      completed_action_items:
+        type: "integer"
+        required: true
+      run_id:
+        type: "uuid"
+        required: true
+      computed_at:
+        type: "datetime"
+        required: true
+    conflict_columns:
+      - "meeting_id"
+
+  result_action_items:
+    description: "Action items with assignments and deadlines"
+    write_mode: "upsert"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+      action_item_id:
+        type: "string"
+        max_length: 255
+        required: true
+      meeting_id:
+        type: "string"
+        max_length: 255
+        required: true
+      action_text:
+        type: "text"
+        required: true
+      assigned_to:
+        type: "string"
+        max_length: 255
+        required: true
+      deadline:
+        type: "datetime"
+      status:
+        type: "string"
+        max_length: 50
+        required: true
+      linear_issue_id:
+        type: "string"
+        max_length: 255
+      context_quote:
+        type: "text"
+        required: true
+      created_at:
+        type: "datetime"
+        required: true
+      completed_at:
+        type: "datetime"
+      run_id:
+        type: "uuid"
+        required: true
+      computed_at:
+        type: "datetime"
+        required: true
+    conflict_columns:
+      - "action_item_id"
+
+  result_transcripts:
+    description: "Full meeting transcripts for search"
+    write_mode: "upsert"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+      meeting_id:
+        type: "string"
+        max_length: 255
+        required: true
+      transcript_text:
+        type: "text"
+        required: true
+      transcript_segments:
+        type: "jsonb"
+        required: true
+      speaker_count:
+        type: "integer"
+        required: true
+      run_id:
+        type: "uuid"
+        required: true
+      computed_at:
+        type: "datetime"
+        required: true
+    conflict_columns:
+      - "meeting_id"
+
+  result_meeting_participants:
+    description: "Participation tracking per attendee"
+    write_mode: "upsert"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+      participant_key:
+        type: "string"
+        max_length: 500
+        required: true
+      meeting_id:
+        type: "string"
+        max_length: 255
+        required: true
+      participant_name:
+        type: "string"
+        max_length: 255
+        required: true
+      speaking_time_seconds:
+        type: "integer"
+        required: true
+      participation_percentage:
+        type: "float"
+        required: true
+      run_id:
+        type: "uuid"
+        required: true
+      computed_at:
+        type: "datetime"
+        required: true
+    conflict_columns:
+      - "participant_key"
+
+  result_effectiveness_metrics:
+    description: "Daily aggregated effectiveness metrics"
+    write_mode: "upsert"
+    columns:
+      id:
+        type: "uuid"
+        primary_key: true
+      date_key:
+        type: "string"
+        max_length: 10
+        required: true
+      total_meetings:
+        type: "integer"
+        required: true
+      total_action_items_created:
+        type: "integer"
+        required: true
+      total_action_items_completed:
+        type: "integer"
+        required: true
+      completion_rate:
+        type: "float"
+        required: true
+      avg_meeting_duration:
+        type: "float"
+        required: true
+      run_id:
+        type: "uuid"
+        required: true
+      computed_at:
+        type: "datetime"
+        required: true
+    conflict_columns:
+      - "date_key"
